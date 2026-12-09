@@ -21,23 +21,25 @@
         </div>
     </div>
 
-    <app-data-table
+<app-data-table
     [columns]="colonne"
     [data]="appuntamenti"
     [rows]="10"
-    [showEdit]="false"
+    [showEdit]="true"
     [showDelete]="true"
     emptyMessage="Nessun appuntamento presente."
+    (edit)="modificaAppuntamento($event)"
     (delete)="eliminaAppuntamento($event.id)"
 />
 
 </div>
 
+
 <app-form-dialog
-    title="Nuovo appuntamento"
+    [title]="appuntamentoSelezionato ? 'Modifica appuntamento' : 'Nuovo appuntamento'"
     [visible]="dialogVisibile"
     width="600px"
-    saveLabel="Salva appuntamento"
+    [saveLabel]="appuntamentoSelezionato ? 'Salva modifiche' : 'Salva appuntamento'"
     (visibleChange)="dialogVisibile = $event"
     (save)="salvaAppuntamento()"
     (cancel)="annulla()"

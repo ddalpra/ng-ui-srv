@@ -1,25 +1,21 @@
-
-import { Component } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { DataTable } from '../../../shared/components/data-table/data-table';
-import { TableColumn } from '../../../shared/models/table-column';
+import { Component, OnInit, inject } from '@angular/core';
+import {
+    FormBuilder,
+    ReactiveFormsModule,
+    Validators
+} from '@angular/forms';
 
 import { ButtonModule } from 'primeng/button';
-import { DialogModule } from 'primeng/dialog';
 import { InputTextModule } from 'primeng/inputtext';
-import { TableModule } from 'primeng/table';
 
+import { DataTable } from '../../../shared/components/data-table/data-table';
 import { FormDialog } from '../../../shared/components/form-dialog/form-dialog';
-
 import { PageHeader } from '../../../shared/components/page-header/page-header';
 
-interface Appuntamento {
-    id: number;
-    cliente: string;
-    data: string;
-    ora: string;
-    descrizione: string;
-}
+import { TableColumn } from '../../../shared/models/table-column';
+
+import { Appuntamento } from '../models/appointment.model';
+import { AppointmentsService } from '../services/appointments.service';
 
 @Component({
     selector: 'app-appointments',
@@ -34,15 +30,17 @@ interface Appuntamento {
     templateUrl: './appointments.html',
     styleUrl: './appointments.scss'
 })
-export class Appointments {
+export class Appointments implements OnInit {
+
+    private readonly appointmentsService = inject(AppointmentsService);
+
+    private readonly fb = new FormBuilder();
 
     dialogVisibile = false;
 
+    appuntamentoSelezionato: Appuntamento | null = null;
+
     appuntamenti: Appuntamento[] = [];
-
-    private prossimoId = 1;
-
-    private readonly fb = new FormBuilder();
 
     colonne: TableColumn[] = [
         { field: 'cliente', header: 'Cliente' },
@@ -58,8 +56,30 @@ export class Appointments {
         descrizione: ['']
     });
 
+    ngOnInit(): void {
+        this.caricaAppuntamenti();
+    }
+
+    caricaAppuntamenti(): void {
+        this.appuntamenti = this.appointmentsService.getAll();
+    }
+
     nuovoAppuntamento(): void {
+        this.appuntamentoSelezionato = null;
         this.appuntamentoForm.reset();
+        this.dialogVisibile = true;
+    }
+
+    modificaAppuntamento(appuntamento: Appuntamento): void {
+        this.appuntamentoSelezionato = appuntamento;
+
+        this.appuntamentoForm.patchValue({
+            cliente: appuntamento.cliente,
+            data: appuntamento.data,
+            ora: appuntamento.ora,
+            descrizione: appuntamento.descrizione
+        });
+
         this.dialogVisibile = true;
     }
 
@@ -71,33 +91,38 @@ export class Appointments {
 
         const dati = this.appuntamentoForm.getRawValue();
 
-        const appuntamento: Appuntamento = {
-            id: this.prossimoId++,
+        const datiAppuntamento = {
             cliente: dati.cliente!,
             data: dati.data!,
             ora: dati.ora!,
             descrizione: dati.descrizione ?? ''
         };
 
-        this.appuntamenti = [
-            ...this.appuntamenti,
-            appuntamento
-        ];
+        if (this.appuntamentoSelezionato) {
+            this.appointmentsService.update(
+                this.appuntamentoSelezionato.id,
+                datiAppuntamento
+            );
+        } else {
+            this.appointmentsService.create(datiAppuntamento);
+        }
 
-        console.log('Appuntamento inserito:', appuntamento);
-
-        this.dialogVisibile = false;
-        this.appuntamentoForm.reset();
+        this.caricaAppuntamenti();
+        this.chiudiDialog();
     }
 
     eliminaAppuntamento(id: number): void {
-        this.appuntamenti = this.appuntamenti.filter(
-            appuntamento => appuntamento.id !== id
-        );
+        this.appointmentsService.delete(id);
+        this.caricaAppuntamenti();
     }
 
     annulla(): void {
+        this.chiudiDialog();
+    }
+
+    private chiudiDialog(): void {
         this.dialogVisibile = false;
+        this.appuntamentoSelezionato = null;
         this.appuntamentoForm.reset();
     }
 }

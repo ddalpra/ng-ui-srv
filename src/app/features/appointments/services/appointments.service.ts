@@ -1,3 +1,4 @@
+
 import { Injectable } from '@angular/core';
 import { Appuntamento } from '../models/appointment.model';
 
@@ -29,6 +30,34 @@ export class AppointmentsService {
         ];
 
         return nuovoAppuntamento;
+    }
+
+    update(
+        id: number,
+        dati: Omit<Appuntamento, 'id'>
+    ): Appuntamento | undefined {
+
+        const indice = this.appuntamenti.findIndex(
+            appuntamento => appuntamento.id === id
+        );
+
+        if (indice === -1) {
+            return undefined;
+        }
+
+        const appuntamentoAggiornato: Appuntamento = {
+            id,
+            ...dati
+        };
+
+        this.appuntamenti = this.appuntamenti.map(
+            appuntamento =>
+                appuntamento.id === id
+                    ? appuntamentoAggiornato
+                    : appuntamento
+        );
+
+        return appuntamentoAggiornato;
     }
 
     delete(id: number): void {
