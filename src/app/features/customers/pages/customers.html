@@ -1,12 +1,101 @@
+
 <app-page-header
     title="Clienti"
-    description="Gestione dei clienti"
-/>
+    description="Gestione dei clienti">
+
+    <p-button
+        pageHeaderActions
+        label="Nuovo cliente"
+        icon="pi pi-plus"
+        (onClick)="nuovoCliente()"
+    />
+
+</app-page-header>
 
 <div class="content-card">
-    <h2>Clienti</h2>
 
-    <p>
-        Qui gestiremo i clienti.
-    </p>
+    <div class="table-header">
+        <div>
+            <h2>Elenco clienti</h2>
+            <p>Clienti registrati: {{ clienti.length }}</p>
+        </div>
+    </div>
+
+    <app-data-table
+        [columns]="colonne"
+        [data]="clienti"
+        [rows]="10"
+        [showEdit]="true"
+        [showDelete]="true"
+        emptyMessage="Nessun cliente presente."
+        (edit)="modificaCliente($event)"
+        (delete)="eliminaCliente($event.id)"
+    />
+
 </div>
+
+<app-form-dialog
+    [title]="clienteSelezionato ? 'Modifica cliente' : 'Nuovo cliente'"
+    [visible]="dialogVisibile"
+    width="600px"
+    [saveLabel]="clienteSelezionato ? 'Salva modifiche' : 'Salva cliente'"
+    (visibleChange)="dialogVisibile = $event"
+    (save)="salvaCliente()"
+    (cancel)="annulla()">
+
+    <form [formGroup]="clienteForm" class="customer-form">
+
+        <div class="form-field">
+            <label for="nome">Nome</label>
+            <input
+                id="nome"
+                pInputText
+                formControlName="nome"
+                placeholder="Nome cliente"
+            />
+        </div>
+
+        <div class="form-field">
+            <label for="cognome">Cognome</label>
+            <input
+                id="cognome"
+                pInputText
+                formControlName="cognome"
+                placeholder="Cognome cliente"
+            />
+        </div>
+
+        <div class="form-field">
+            <label for="email">Email</label>
+            <input
+                id="email"
+                type="email"
+                pInputText
+                formControlName="email"
+                placeholder="email@esempio.it"
+            />
+        </div>
+
+        <div class="form-field">
+            <label for="telefono">Telefono</label>
+            <input
+                id="telefono"
+                pInputText
+                formControlName="telefono"
+                placeholder="Numero di telefono"
+            />
+        </div>
+
+        <div class="form-field">
+            <label for="note">Note</label>
+            <input
+                id="note"
+                pInputText
+                formControlName="note"
+                placeholder="Note sul cliente"
+            />
+        </div>
+
+    </form>
+
+</app-form-dialog>
