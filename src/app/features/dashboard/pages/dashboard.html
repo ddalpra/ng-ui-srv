@@ -1,16 +1,53 @@
+
 <app-page-header
     title="Dashboard"
     description="Panoramica del sistema Hubrix"
 />
 
-<div class="content-card">
+<div class="dashboard-content">
 
-    <h2>
-        Dashboard
-    </h2>
+    <div class="dashboard-cards">
 
-    <p>
-        Questa è la dashboard principale di Hubrix.
-    </p>
+        <!-- Card Clienti -->
+        <div class="dashboard-card">
+
+            <div class="card-info">
+                <span class="card-title">Clienti registrati</span>
+                <span class="card-value">{{ totaleClienti }}</span>
+                <span class="card-description">Totale clienti presenti nel sistema</span>
+            </div>
+
+            <div class="card-icon customers-icon">
+                <i class="pi pi-users"></i>
+            </div>
+
+        </div>
+
+        <!-- Card Appuntamenti -->
+        <div class="dashboard-card">
+
+            <div class="card-info">
+                <span class="card-title">Appuntamenti</span>
+                <span class="card-value">{{ totaleAppuntamenti }}</span>
+                <span class="card-description">Totale appuntamenti registrati</span>
+            </div>
+
+            <div class="card-icon appointments-icon">
+                <i class="pi pi-calendar"></i>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="content-card">
+
+        <h2>Dashboard</h2>
+
+        <p>
+            Benvenuto nella dashboard principale di Hubrix.
+        </p>
+
+    </div>
 
 </div>
