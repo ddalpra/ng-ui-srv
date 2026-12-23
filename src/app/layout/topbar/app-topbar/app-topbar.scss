@@ -97,3 +97,18 @@
 .user-name {
     font-size: 0.9rem;
 }
+
+.brand {
+    display: flex;
+    align-items: center;
+}
+
+.brand-logo {
+    display: block;
+
+    height: 2.75rem;
+    width: auto;
+    max-width: 12rem;
+
+    object-fit: contain;
+}
