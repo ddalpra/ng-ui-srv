@@ -12,7 +12,7 @@
   "private": true,
   "packageManager": "npm@10.9.8",
   "dependencies": {
-    "@angular-architects/native-federation": "^22.2.5",
+    "@angular-architects/native-federation": "^22.3.3",
     "@angular/animations": "^22.1.7",
     "@angular/common": "^22.1.0",
     "@angular/compiler": "^22.1.0",
@@ -24,22 +24,22 @@
     "@angular/router": "^22.1.0",
     "@angular/ssr": "^22.1.6",
     "@primeuix/themes": "^3.0.0",
+    "cors": "^2.8.5",
+    "es-module-shims": "^2.8.0",
     "express": "^5.1.0",
     "primeicons": "^8.0.0",
     "primeng": "^22.1.0",
     "rxjs": "~7.8.0",
-    "tslib": "^2.3.0",
-    "es-module-shims": "^2.8.0",
-    "cors": "^2.8.5"
+    "tslib": "^2.3.0"
   },
   "devDependencies": {
     "@angular/build": "^22.1.6",
     "@angular/cli": "^22.1.6",
     "@angular/compiler-cli": "^22.1.0",
+    "@softarc/native-federation-orchestrator": "^4.10.0",
     "@types/express": "^5.0.1",
     "@types/node": "^20.17.19",
     "prettier": "^3.8.1",
-    "typescript": "~6.0.2",
-    "@softarc/native-federation-orchestrator": "^4.10.0"
+    "typescript": "~6.0.2"
   }
 }
